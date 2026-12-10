@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+  Sistema visual de K.1000.A
+  Rosa del logo + magenta profundo + ciruela como "negro" + lila de apoyo.
+  Todo el sitio usa estos colores por nombre (bg-magenta, text-ciruela, border-linea…).
+*/
+@theme {
+  --color-papel: #fff6fb;      /* fondo general */
+  --color-suave: #ffe8f4;      /* superficies suaves */
+  --color-rosa: #ffc2e2;       /* rosa del logo */
+  --color-rosa-fuerte: #ff9fd0;
+  --color-magenta: #b3126b;    /* magenta del logo: acciones principales */
+  --color-magenta-oscuro: #8f0d55;
+  --color-ciruela: #3a0b2b;    /* texto y fondos oscuros */
+  --color-ciruela-suave: #5c2a4a;
+  --color-lila: #dccbff;       /* acento secundario */
+  --color-linea: #f3d3e6;      /* bordes suaves */
+  --color-borde: #d9a9c6;      /* bordes de controles */
+  --color-apagado: #86597a;    /* texto secundario */
+  --color-error: #c4143c;
+  --color-error-suave: #ffe9ee;
+  --color-wsp: #1f9d55;
+  --color-wsp-oscuro: #17803f;
+
+  --radius-foto: 1.25rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #fff6fb;
+  --foreground: #3a0b2b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: #ffc2e2;
+  color: #3a0b2b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Único momento de movimiento propio: las estrellitas del hero titilan suave. */
+@keyframes titilar {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.55; transform: scale(0.82) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titilar { animation: none !important; }
+}
+.titilar { animation: titilar 3.6s ease-in-out infinite; }
+
+/* Marco "photocard": borde holográfico rosa → lila → celeste */
+.holo {
+  background: linear-gradient(135deg, #ffc2e2 0%, #dccbff 35%, #bfe6ff 60%, #ffc2e2 100%);
+}
