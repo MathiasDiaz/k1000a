@@ -4,7 +4,8 @@ import { slugCanonico } from '@/lib/categorias';
 import { urlFiltro } from '@/lib/rutas';
 import { SITE_URL } from '@/lib/sitio';
 
-export const revalidate = 3600;
+// Se arma en cada pedido: así nunca queda guardada una versión vacía si la base de datos falló durante el deploy.
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fijas: MetadataRoute.Sitemap = [
@@ -17,7 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let productos: Awaited<ReturnType<typeof obtenerCatalogo>> = [];
   try {
     productos = await obtenerCatalogo();
-  } catch {
+  } catch (e) {
+    console.error('[sitemap] no se pudo leer el catálogo', e);
     return fijas;
   }
 

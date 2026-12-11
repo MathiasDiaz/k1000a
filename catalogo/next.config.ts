@@ -11,6 +11,17 @@ const supabaseHost = (() => {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // La dirección de Vercel (*.vercel.app) redirige al dominio propio: así Google no indexa dos sitios iguales.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'k1000a.vercel.app' }],
+        destination: 'https://k1000a.indumentarias.com.ar/:path*',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Calidades permitidas: 75 (por defecto), 85 (tarjetas y portada) y 90 (foto grande del producto)

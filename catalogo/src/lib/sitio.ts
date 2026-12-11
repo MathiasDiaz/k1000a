@@ -23,24 +23,15 @@ export const PALABRAS_CLAVE = [
   'tienda kpop Tucumán',
 ];
 
-/**
- * URL pública del sitio (sin barra final). Definila en producción con NEXT_PUBLIC_SITE_URL,
- * por ejemplo https://www.tudominio.com.ar. Se usa en canonical, sitemap, robots y datos estructurados.
- */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
-  'http://localhost:3000'
-).replace(/\/+$/, '');
+/** Dominio propio de la tienda. Es la URL canónica aunque la variable de entorno no esté definida. */
+export const DOMINIO_PRINCIPAL = 'https://k1000a.indumentarias.com.ar';
 
-// Si en producción quedó localhost, sitemap, canonical y datos estructurados salen mal: avisar fuerte en el build.
-if (typeof window === 'undefined' && process.env.NODE_ENV === 'production') {
-  if (SITE_URL.includes('localhost')) {
-    console.warn('[SEO] Falta NEXT_PUBLIC_SITE_URL: el sitio se está generando con http://localhost:3000.');
-  } else if (!process.env.NEXT_PUBLIC_SITE_URL && SITE_URL.endsWith('.vercel.app')) {
-    console.warn(`[SEO] Falta NEXT_PUBLIC_SITE_URL: el canonical apunta a ${SITE_URL} en vez de tu dominio propio.`);
-  }
-}
+/**
+ * URL pública del sitio (sin barra final). Se usa en canonical, sitemap, robots y datos estructurados.
+ * Puede sobrescribirse con NEXT_PUBLIC_SITE_URL, pero NUNCA se usa la dirección automática de Vercel
+ * (*.vercel.app): Google rechaza un sitemap cuyas URLs no pertenecen al dominio de la propiedad.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || DOMINIO_PRINCIPAL).replace(/\/+$/, '');
 
 /** Imagen que se ve al compartir el link (WhatsApp, Instagram, etc.): 1200x630, liviana. */
 export const IMAGEN_OG = { url: '/og.jpg', width: 1200, height: 630, alt: `${NOMBRE_SITIO} — ${SLOGAN}` };
