@@ -130,8 +130,11 @@ export default function FiltroCliente({
   productos,
   base,
   intro,
+  tituloSeo,
 }: {
   productos: Productos[];
+  /** Título <h1> optimizado para buscadores; solo se usa mientras se muestra la categoría base sin otros filtros. */
+  tituloSeo?: string;
   /** Texto breve de la página de categoría (solo en rutas limpias). */
   intro?: string;
   /** Filtro que viene de la ruta limpia (/mujer, /categoria/tops…). Los parámetros de la URL tienen prioridad. */
@@ -241,9 +244,14 @@ export default function FiltroCliente({
   const etiquetaCategoria =
     categorias.find((c) => coincide(c.clave, normalizar(f.categoria)))?.etiqueta || f.categoria;
 
+  const usaTituloSeo =
+    !!tituloSeo && !f.buscar && !f.genero && !!base?.categoria && coincide(normalizar(f.categoria), normalizar(base.categoria));
+
   const titulo = f.buscar
     ? `Resultados para “${f.buscar}”`
-    : [etiquetaGenero, etiquetaCategoria].filter(Boolean).join(' · ') || 'Todos los productos';
+    : usaTituloSeo
+      ? tituloSeo
+      : [etiquetaGenero, etiquetaCategoria].filter(Boolean).join(' · ') || 'Todos los productos';
 
   const chips: { texto: string; quitar: () => void }[] = [];
   if (f.buscar) chips.push({ texto: `Búsqueda: ${f.buscar}`, quitar: () => actualizar({ buscar: '' }) });

@@ -48,7 +48,7 @@ export default function CategoriasCarrusel({ items }: { items: CategoriaItem[] }
               {c.imagen ? (
                 <Image
                   src={c.imagen}
-                  alt={`Categoría ${c.nombre}`}
+                  alt={`${c.nombre} kpop en Tucumán`}
                   fill
                   sizes="124px"
                   draggable={false}

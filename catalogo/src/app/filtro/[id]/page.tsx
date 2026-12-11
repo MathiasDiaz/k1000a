@@ -23,8 +23,12 @@ function descripcionDe(p: ProductoPublico) {
   return resumir(`${base} Precio ${precio}. Retiro en Tucumán, sin envíos.`, 158);
 }
 
+/** "Peluche Jimin en Tucumán" · si el nombre no dice qué es, se agrega la categoría: "Jimin (Peluches) en Tucumán". */
 function tituloDe(p: ProductoPublico) {
-  return p.nombre;
+  const cat = p.categoria;
+  const raiz = normalizar(cat).replace(/s$/, '');
+  const yaLaIncluye = !cat || normalizar(p.nombre).includes(raiz);
+  return `${p.nombre}${yaLaIncluye ? '' : ` (${cat})`} en Tucumán`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -99,6 +103,8 @@ export default async function ProductoPage({ params }: Props) {
         availability: hayStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: NOMBRE_SITIO },
+        // La tienda no hace envíos: se retira en persona (Google lo usa para mostrar la oferta correctamente)
+        shippingDetails: { '@type': 'OfferShippingDetails', doesNotShip: true },
       },
     },
     {

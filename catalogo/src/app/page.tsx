@@ -10,13 +10,13 @@ import { titulos, WHATSAPP_NUMERO, WHATSAPP_URL } from '@/app/componentes/tienda
 import { obtenerCatalogo } from '@/lib/productos';
 import { normalizar } from '@/lib/formato';
 import { urlFiltro } from '@/lib/rutas';
-import { DESCRIPCION_SITIO, LOGO_URL, NOMBRE_SITIO, NOMBRES_ALTERNATIVOS, MAPAS, OG_BASE, REDES, RETIRO, RETIRO_PARQUE, SITE_URL, SLOGAN } from '@/lib/sitio';
+import { DESCRIPCION_SITIO, LOGO_URL, NOMBRE_SITIO, NOMBRES_ALTERNATIVOS, MAPAS, OG_BASE, PALABRAS_CLAVE, REDES, RETIRO, RETIRO_PARQUE, SITE_URL, SLOGAN, TITULO_HOME } from '@/lib/sitio';
 import Estrellita from '@/app/componentes/Estrellita';
 import type { ProductoPublico } from '@/lib/tipos';
 
 export const revalidate = 60;
 
-const TITULO = `${NOMBRE_SITIO} | ${SLOGAN}`;
+const TITULO = TITULO_HOME;
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
@@ -27,10 +27,30 @@ export const metadata: Metadata = {
 
 const CATEGORIAS = [
   { nombre: 'Peluches', href: urlFiltro({ categoria: 'peluches' }), clave: 'peluche' },
+  { nombre: 'Photocards', href: urlFiltro({ categoria: 'photocards' }), clave: 'photocard' },
+  { nombre: 'Pulseras', href: urlFiltro({ categoria: 'pulseras' }), clave: 'pulsera' },
   { nombre: 'Llaveros', href: urlFiltro({ categoria: 'llaveros' }), clave: 'llavero' },
   { nombre: 'Stickers', href: urlFiltro({ categoria: 'stickers' }), clave: 'sticker' },
-  { nombre: 'Pulseras', href: urlFiltro({ categoria: 'pulseras' }), clave: 'pulsera' },
-  { nombre: 'Photocards', href: urlFiltro({ categoria: 'photocards' }), clave: 'photocard' },
+];
+
+// Preguntas frecuentes (texto visible en la portada + datos estructurados). Solo datos reales de la tienda.
+const PREGUNTAS = [
+  {
+    pregunta: '¿Dónde comprar peluches, photocards y pulseras kpop en Tucumán?',
+    respuesta: `En ${NOMBRE_SITIO} (K1000A), en San Miguel de Tucumán. Elegís en el catálogo, nos mandás el pedido por WhatsApp y lo retirás en ${RETIRO.texto} o en ${RETIRO_PARQUE.lugar}.`,
+  },
+  {
+    pregunta: '¿Hacen envíos?',
+    respuesta: 'No. Todos los pedidos se retiran en persona; el punto, el día y el horario se coordinan por WhatsApp.',
+  },
+  {
+    pregunta: '¿Cómo hago un pedido?',
+    respuesta: 'Elegí tus productos, agregalos al carrito y enviá el pedido por WhatsApp. Te confirmamos el stock y coordinamos el retiro.',
+  },
+  {
+    pregunta: '¿Qué medios de pago aceptan?',
+    respuesta: 'Efectivo y transferencia.',
+  },
 ];
 
 const SLIDES_BASE: Omit<Slide, 'imagen'>[] = [
@@ -107,6 +127,7 @@ export default async function Home() {
   const destacados = tomar(todos, 5);
   const peluches = tomar(delaCategoria('peluche'), 5);
   const photocards = tomar(delaCategoria('photocard'), 5);
+  const pulseras = tomar(delaCategoria('pulsera'), 5);
 
   // Cada slide toma la foto de un producto real
   const slides: Slide[] = SLIDES_BASE.map((s, i) => ({ ...s, imagen: todos[i]?.imagenes[0]?.url }));
@@ -121,6 +142,7 @@ export default async function Home() {
     { id: 'catalogo', titulo: 'Lo más buscado', href: '/filtro', items: destacados },
     { titulo: 'Peluches', href: urlFiltro({ categoria: 'peluches' }), items: peluches },
     { titulo: 'Photocards', href: urlFiltro({ categoria: 'photocards' }), items: photocards },
+    { titulo: 'Pulseras', href: urlFiltro({ categoria: 'pulseras' }), items: pulseras },
   ].filter((s) => s.items.length > 0);
 
   const datosEstructurados = [
@@ -154,6 +176,18 @@ export default async function Home() {
       },
       sameAs: [REDES.instagram],
       paymentAccepted: 'Efectivo, Transferencia bancaria',
+      currenciesAccepted: 'ARS',
+      keywords: PALABRAS_CLAVE.join(', '),
+      knowsAbout: ['Merchandising kpop', 'Peluches', 'Photocards', 'Pulseras', 'Llaveros', 'Stickers'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `Catálogo de ${NOMBRE_SITIO}`,
+        itemListElement: CATEGORIAS.map((c) => ({
+          '@type': 'OfferCatalog',
+          name: `${c.nombre} kpop en Tucumán`,
+          url: `${SITE_URL}${c.href}`,
+        })),
+      },
     },
     {
       '@context': 'https://schema.org',
@@ -165,12 +199,21 @@ export default async function Home() {
       inLanguage: 'es-AR',
       publisher: { '@id': `${SITE_URL}/#tienda` },
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: PREGUNTAS.map((q) => ({
+        '@type': 'Question',
+        name: q.pregunta,
+        acceptedAnswer: { '@type': 'Answer', text: q.respuesta },
+      })),
+    },
   ];
 
   return (
     <main id="contenido" className="min-h-screen bg-papel text-ciruela">
       <JsonLd datos={datosEstructurados} />
-      <h1 className="sr-only">{TITULO}</h1>
+      <h1 className="sr-only">{NOMBRE_SITIO} (K1000A): peluches, photocards y pulseras kpop en Tucumán</h1>
 
       <BarraAnuncios />
 
@@ -222,16 +265,16 @@ export default async function Home() {
       {/* TEXTO DE PRESENTACIÓN: marca, retiro y redes */}
       <section aria-labelledby="sobre-k1000a" className="mx-auto w-full max-w-[900px] px-[5%] pb-16 md:pb-24">
         <h2 id="sobre-k1000a" className={`${titulos.className} mb-5 text-[22px] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[30px]`}>
-          Merch kpop y cositas lindas en Tucumán
+          K1000A: peluches, photocards y pulseras kpop en Tucumán
         </h2>
         <div className="space-y-4 text-[16px] leading-relaxed text-ciruela-suave">
           <p>
-            {NOMBRE_SITIO} es un emprendimiento de San Miguel de Tucumán con productos para fans del kpop y para quienes aman las cosas lindas:{' '}
+            {NOMBRE_SITIO} (también escrito K1000A) es un emprendimiento de San Miguel de Tucumán con merch kpop y cositas lindas:{' '}
             <Link href={urlFiltro({ categoria: 'peluches' })} className="font-semibold text-magenta underline underline-offset-4">peluches</Link>,{' '}
-            <Link href={urlFiltro({ categoria: 'llaveros' })} className="font-semibold text-magenta underline underline-offset-4">llaveros</Link>,{' '}
-            <Link href={urlFiltro({ categoria: 'stickers' })} className="font-semibold text-magenta underline underline-offset-4">stickers</Link>,{' '}
-            <Link href={urlFiltro({ categoria: 'pulseras' })} className="font-semibold text-magenta underline underline-offset-4">pulseras</Link> y{' '}
-            <Link href={urlFiltro({ categoria: 'photocards' })} className="font-semibold text-magenta underline underline-offset-4">photocards</Link>.
+            <Link href={urlFiltro({ categoria: 'photocards' })} className="font-semibold text-magenta underline underline-offset-4">photocards</Link>,{' '}
+            <Link href={urlFiltro({ categoria: 'pulseras' })} className="font-semibold text-magenta underline underline-offset-4">pulseras</Link>,{' '}
+            <Link href={urlFiltro({ categoria: 'llaveros' })} className="font-semibold text-magenta underline underline-offset-4">llaveros</Link> y{' '}
+            <Link href={urlFiltro({ categoria: 'stickers' })} className="font-semibold text-magenta underline underline-offset-4">stickers</Link>.
           </p>
           <p>
             No hacemos envíos: los pedidos se retiran en persona en {RETIRO.texto} o en {RETIRO_PARQUE.lugar}. Elegí tus productos, mandanos el pedido
@@ -242,6 +285,20 @@ export default async function Home() {
             Para consultar modelos, stock o medios de pago (efectivo y transferencia),{' '}
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-magenta underline underline-offset-4">escribinos por WhatsApp</a>.
           </p>
+        </div>
+
+        <div className="mt-10">
+          <h2 className={`${titulos.className} mb-4 text-[20px] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[24px]`}>
+            Preguntas frecuentes
+          </h2>
+          <div className="space-y-5">
+            {PREGUNTAS.map((q) => (
+              <div key={q.pregunta}>
+                <h3 className="text-[16px] font-bold">{q.pregunta}</h3>
+                <p className="mt-1 text-[16px] leading-relaxed text-ciruela-suave">{q.respuesta}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -254,7 +311,7 @@ export default async function Home() {
               {NOMBRE_SITIO}
             </div>
             <p className="max-w-[320px] text-[14px] leading-relaxed text-papel/70">
-              Peluches, llaveros, stickers, pulseras y photocards kpop en Tucumán. Sin envíos: retiro en {RETIRO.corto} o {RETIRO_PARQUE.corto}.
+              Peluches, photocards, pulseras, llaveros y stickers kpop en Tucumán. Sin envíos: retiro en {RETIRO.corto} o {RETIRO_PARQUE.corto}.
             </p>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-[14px] font-semibold text-rosa underline underline-offset-[5px]">
               Escribinos por WhatsApp

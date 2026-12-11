@@ -69,7 +69,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                     {s.imagen ? (
                       <Image
                         src={s.imagen}
-                        alt={`${s.titulo}: peluches, llaveros, stickers, pulseras y photocards kpop`}
+                        alt={`${s.titulo}: peluches, photocards, pulseras y más kpop en Tucumán`}
                         fill
                         sizes="(min-width: 768px) 380px, 60vw"
                         quality={85}
@@ -78,7 +78,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                         className="object-cover"
                       />
                     ) : (
-                      <Image src="/logo.png" alt="K.1000.A" fill sizes="380px" className="object-contain p-6" />
+                      <Image src="/logo.png" alt="K.1000.A (K1000A) logo" fill sizes="380px" className="object-contain p-6" />
                     )}
                   </div>
                 </div>

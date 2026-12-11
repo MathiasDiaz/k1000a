@@ -2,10 +2,26 @@
 export const NOMBRE_SITIO = 'K.1000.A';
 export const NOMBRES_ALTERNATIVOS = ['K1000A', 'K 1000 A', 'k.1000.a_29'];
 
-export const SLOGAN = 'Peluches, llaveros, stickers, pulseras y photocards kpop en Tucumán';
+export const SLOGAN = 'Peluches, photocards, pulseras, llaveros y stickers kpop en Tucumán';
+
+/** Título de la portada: nombre de la marca escrito de las dos formas en que la gente la busca + productos + ciudad. */
+export const TITULO_HOME = `${NOMBRE_SITIO} (K1000A) | Peluches, Photocards y Pulseras en Tucumán`;
 
 export const DESCRIPCION_SITIO =
-  'Peluches, llaveros, stickers, pulseras y photocards kpop en Tucumán. Elegí tus favoritos en el catálogo y retiralos en persona en José Ignacio Warnes 341 o en Parque Avellaneda.';
+  'K1000A: peluches, photocards, pulseras, llaveros y stickers kpop en Tucumán. Elegí en el catálogo y retiralo en Warnes 341 o Parque Avellaneda.';
+
+/** Palabras clave principales (las usan el meta keywords y los datos estructurados). */
+export const PALABRAS_CLAVE = [
+  'K1000A',
+  'K.1000.A',
+  'peluches Tucumán',
+  'photocards Tucumán',
+  'pulseras Tucumán',
+  'llaveros kpop',
+  'stickers kpop',
+  'merch kpop Tucumán',
+  'tienda kpop Tucumán',
+];
 
 /**
  * URL pública del sitio (sin barra final). Definila en producción con NEXT_PUBLIC_SITE_URL,

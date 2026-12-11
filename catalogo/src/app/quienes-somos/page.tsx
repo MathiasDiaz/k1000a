@@ -8,13 +8,15 @@ import { urlFiltro } from '@/lib/rutas';
 import { MAPAS, NOMBRE_SITIO, OG_BASE, REDES, RETIRO, RETIRO_PARQUE, SITE_URL } from '@/lib/sitio';
 
 const TITULO = '¿Quiénes somos?';
-const DESCRIPCION = `Conocé ${NOMBRE_SITIO}: peluches, llaveros, stickers, pulseras y photocards kpop en San Miguel de Tucumán. Cómo comprar, puntos de retiro (sin envíos) y medios de pago.`;
+const DESCRIPCION = `Conocé ${NOMBRE_SITIO}: K1000A: peluches, photocards, pulseras, llaveros y stickers kpop en San Miguel de Tucumán. Cómo comprar, puntos de retiro (sin envíos) y medios de pago.`;
+
+const TITULO_META = 'Tienda kpop en Tucumán: quiénes somos, retiro y pagos';
 
 export const metadata: Metadata = {
-  title: TITULO,
+  title: TITULO_META,
   description: DESCRIPCION,
   alternates: { canonical: '/quienes-somos' },
-  openGraph: { ...OG_BASE, title: `${TITULO} | ${NOMBRE_SITIO}`, description: DESCRIPCION, url: '/quienes-somos' },
+  openGraph: { ...OG_BASE, title: `${TITULO_META} | ${NOMBRE_SITIO}`, description: DESCRIPCION, url: '/quienes-somos' },
 };
 
 const enlace = 'font-semibold text-magenta underline underline-offset-4';
